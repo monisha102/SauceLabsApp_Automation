@@ -14,26 +14,17 @@ public class BaseTest {
 
     @BeforeClass
     public void setup() throws Exception {
-
         UiAutomator2Options options = new UiAutomator2Options();
         options.setPlatformName("Android");
-        options.setDeviceName("AndroidDevice");    // name does not matter
-        options.setUdid("R58N91NAPTM");            // put YOUR device UDID
+        options.setDeviceName("AndroidDevice");
+        options.setUdid("R58N91NAPTM"); // Replace with your device UDID
         options.setAppPackage("com.swaglabsmobileapp");
         options.setAppActivity("com.swaglabsmobileapp.MainActivity");
-
         options.autoGrantPermissions();
         options.setNoReset(false);
 
-        // If you want to launch a local APK:
-        // options.setApp(System.getProperty("user.dir") + "/apps/saucelabs.apk");
-
-        driver = new AndroidDriver(
-                new URL("http://127.0.0.1:4723"),
-                options
-        );
-
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver = new AndroidDriver(new URL("http://127.0.0.1:4723"), options);
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
     }
 
     @AfterClass

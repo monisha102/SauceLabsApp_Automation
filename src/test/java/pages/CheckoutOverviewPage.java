@@ -7,12 +7,13 @@ import org.openqa.selenium.By;
 public class CheckoutOverviewPage {
 
     private AndroidDriver driver;
+    private By finishBtn = By.xpath("//android.widget.TextView[@text='FINISH']");
 
     public CheckoutOverviewPage(AndroidDriver driver) {
         this.driver = driver;
     }
 
-    public void scrollToProduct(String productName) {
+    public void scrollToFinish() {
         driver.findElement(
                 AppiumBy.androidUIAutomator(
                         "new UiScrollable(new UiSelector().scrollable(true))" +
@@ -20,10 +21,8 @@ public class CheckoutOverviewPage {
                 )
         );
     }
-    private By finishBtn = By.xpath("//android.widget.TextView[@text=\"FINISH\"]");
 
     public void finishCheckout() {
         driver.findElement(finishBtn).click();
     }
 }
-

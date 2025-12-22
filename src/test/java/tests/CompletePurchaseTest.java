@@ -34,9 +34,11 @@ public class CompletePurchaseTest extends BaseTest {
         // 4–8
         homePage.scrollToProduct("Sauce Labs Fleece Jacket");
         homePage.openProductByIndex(5);
+        details.scrollToProduct("ADD TO CART");
         details.addToCart();
         details.removeItem();
         details.goBackToProducts();
+        System.out.println("abcd");
 
         // 9–11
         homePage.openCart();

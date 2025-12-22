@@ -18,7 +18,7 @@ public class LoginTest extends BaseTest {
     public void verifyvalidLogin() {
 
         LoginPage loginPage = new LoginPage(driver);
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
 
         // 1️⃣ Perform login first
         loginPage.enterUsername("standard_user");

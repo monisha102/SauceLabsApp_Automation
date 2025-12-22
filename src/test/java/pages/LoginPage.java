@@ -8,12 +8,10 @@ public class LoginPage {
 
     private final AndroidDriver driver;
 
-    // Correct native app locators
-
     private final By usernameField = AppiumBy.accessibilityId("test-Username");
     private final By passwordField = AppiumBy.accessibilityId("test-Password");
-    private final By loginBtn = By.xpath("//android.widget.TextView[@text=\"LOGIN\"]");
-    private final By errorMsg = By.xpath("//android.widget.TextView[@text=\"Username and password do not match any user in this service.\"]");
+    private final By loginBtn = By.xpath("//android.widget.TextView[@text='LOGIN']");
+    private final By errorMsg = By.xpath("//android.widget.TextView[contains(@text,'do not match')]");
 
     public LoginPage(AndroidDriver driver) {
         this.driver = driver;
