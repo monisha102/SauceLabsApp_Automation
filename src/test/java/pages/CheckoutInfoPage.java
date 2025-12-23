@@ -3,10 +3,14 @@ package pages;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class CheckoutInfoPage {
 
     private AndroidDriver driver;
+    private WebDriverWait wait;
 
     private By firstName = AppiumBy.accessibilityId("test-First Name");
     private By lastName = AppiumBy.accessibilityId("test-Last Name");
@@ -15,6 +19,7 @@ public class CheckoutInfoPage {
 
     public CheckoutInfoPage(AndroidDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
     public void fillDetails(String f, String l, String z) {

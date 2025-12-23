@@ -16,7 +16,7 @@ public class SideMenuBar {
 
     public SideMenuBar(AndroidDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(60));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
     private By menuBtn = AppiumBy.androidUIAutomator(

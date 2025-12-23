@@ -3,10 +3,14 @@ package pages;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class LoginPage {
 
     private final AndroidDriver driver;
+    private WebDriverWait wait;
 
     private final By usernameField = AppiumBy.accessibilityId("test-Username");
     private final By passwordField = AppiumBy.accessibilityId("test-Password");
@@ -14,7 +18,9 @@ public class LoginPage {
     private final By errorMsg = By.xpath("//android.widget.TextView[contains(@text,'do not match')]");
 
     public LoginPage(AndroidDriver driver) {
+
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
     public void enterUsername(String username) {

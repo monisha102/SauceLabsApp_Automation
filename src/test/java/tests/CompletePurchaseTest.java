@@ -38,7 +38,6 @@ public class CompletePurchaseTest extends BaseTest {
         details.addToCart();
         details.removeItem();
         details.goBackToProducts();
-        System.out.println("abcd");
 
         // 9–11
         homePage.openCart();
@@ -46,7 +45,9 @@ public class CompletePurchaseTest extends BaseTest {
         cart.continueShopping();
 
         // 12–13
-       // homePage.addProductToCartByIndex(1);
+        //homePage.openProductByIndex(1);
+        homePage.scrollUpToProduct("Sauce Labs Backpack");
+        homePage.addToCartHomepage();
         homePage.openCart();
 
         // 14–18

@@ -21,11 +21,11 @@ public class ProductDetailsPage {
 
     public ProductDetailsPage(AndroidDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(60));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
     public void scrollToProduct(String productName) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(addToCartBtn));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(backBtn));
         driver.findElement(
                 AppiumBy.androidUIAutomator(
                         "new UiScrollable(new UiSelector().scrollable(true))" +
@@ -33,6 +33,8 @@ public class ProductDetailsPage {
                 )
         );
     }
+
+
 
     public void addToCart() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(addToCartBtn));
@@ -49,9 +51,7 @@ public class ProductDetailsPage {
     public void goBackToProducts() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(backBtn));
 
-        var k = driver.findElement(backBtn);
-
-      //  k.click();
+        driver.findElement(backBtn).click();
 
        // WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
 

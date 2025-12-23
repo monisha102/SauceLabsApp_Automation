@@ -16,10 +16,12 @@ public class HomePage {
     private WebDriverWait wait;
 
     private By cartIcon = AppiumBy.accessibilityId("test-Cart");
+    private By homepageHeader = AppiumBy.androidUIAutomator("new UiSelector().text(\"PRODUCTS\")");
+    private By homeAddToCartBtn = AppiumBy.androidUIAutomator("new UiSelector().text(\"ADD TO CART\").instance(0)");
 
     public HomePage(AndroidDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(60));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
     public void openProductByIndex(int index) {
@@ -46,11 +48,37 @@ public class HomePage {
         );
     }
 
-    public CartPage openCart() {
-        driver.findElement(cartIcon).click();
-        CartPage cartPage = new CartPage(driver);
-        wait.until(ExpectedConditions.presenceOfElementLocated(cartPage.getCartHeader()));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(cartPage.getCartHeader()));
-        return cartPage;
+    public void scrollUpToProduct(String productName) {
+        driver.findElement(
+                AppiumBy.androidUIAutomator(
+                        "new UiScrollable(new UiSelector().scrollable(true))" +
+                                ".setAsVerticalList()" +        // ensures vertical scrolling
+                                ".scrollBackward()" +           // scrolls up
+                                ".scrollIntoView(new UiSelector().text(\"" + productName + "\"))"
+                )
+        );
     }
+
+    public void addToCartHomepage() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(homeAddToCartBtn));
+        driver.findElement(homeAddToCartBtn).click();
+    }
+
+    public CartPage openCart() {
+        // Ensure we are on home page
+        wait.until(ExpectedConditions.visibilityOfElementLocated(homepageHeader));
+
+        // Click cart icon
+        driver.findElement(cartIcon).click();
+
+        // Wait for cart page to load
+        CartPage cartPage = new CartPage(driver);
+        By cartHeader = AppiumBy.androidUIAutomator("new UiSelector().textContains(\"Cart\")");
+        wait.until(ExpectedConditions.visibilityOfElementLocated(cartPage.getCartHeader()));
+
+        // Return CartPage object
+        return new CartPage(driver);
+    }
+
+
 }
