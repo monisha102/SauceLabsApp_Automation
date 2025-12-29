@@ -54,6 +54,7 @@ public class CompletePurchaseTest extends BaseTest {
         cart.checkout();
         info.fillDetails("Monisha", "QA", "1207");
         info.continueCheckout();
+        overview.scrollToProduct("FINISH");
         overview.finishCheckout();
         complete.backHome();
 
